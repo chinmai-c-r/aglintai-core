@@ -23,18 +23,18 @@ export default async function handler(
         .send({ message: 'Invalid request. Required props missing.' });
     }
     const ticketDetails = await getSupportTicket(application_id);
-    if (ticketDetails.email_updates) {
-      const { sent, error } = await sendMail({
-        email_type,
-        details,
-        ticketDetails,
-      });
-      return res.status(200).send({ emailSend: sent, error: error });
-    } else {
-      return res
-        .status(200)
-        .send({ emailSend: false, error: 'Email update disabled by user!' });
-    }
+    // if (ticketDetails.email_updates) {
+    const { sent, error } = await sendMail({
+      email_type,
+      details,
+      ticketDetails,
+    });
+    return res.status(200).send({ emailSend: sent, error: error });
+    // } else {
+    //   return res
+    //     .status(200)
+    //     .send({ emailSend: false, error: 'Email update disabled by user!' });
+    // }
   }
   res.setHeader('Allow', 'POST');
   res.status(405).end('Method Not Allowed!');
