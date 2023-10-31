@@ -67,6 +67,7 @@
 .cv-list-column.name {
   width: 240px;
   min-width: 240px;
+  margin-left: 0px;
 }
 
 .cv-list-column.title {
@@ -130,6 +131,21 @@
   background-color: hsla(206.66666666666666, 0.00%, 100.00%, 1.00);
 
   cursor: pointer;
+}
+
+.cv-list-checkbox.hide {
+  display: none;
+}
+
+.hide {
+  display: none;
+  flex-direction: row;
+}
+
+@media screen and (max-width: 479px) {
+  .hide {
+    display: none;
+  }
 }
 
 .cli-check-image {
