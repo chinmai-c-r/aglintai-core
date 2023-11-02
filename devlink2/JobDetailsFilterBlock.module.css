@@ -28,22 +28,24 @@
   }
 }
 
-.jdet-filter-wrapper {
+.cv-tab-filter-right {
   display: flex;
+  margin-left: auto;
+  justify-content: flex-end;
+  align-items: stretch;
+  grid-column-gap: 10px;
+  grid-row-gap: 10px;
+}
+
+.cv-upload-icon-block {
+  display: flex;
+  padding: 6px 10px;
   align-items: center;
   grid-column-gap: 8px;
   grid-row-gap: 8px;
-}
 
-.jdet-filter-block {
-  position: relative;
-}
-
-.jdet-filter-trigger {
-  display: flex;
-  align-items: center;
-  grid-column-gap: 8px;
-  grid-row-gap: 8px;
+  border: 1px solid var(--blue-500);
+  border-radius: 4px;
 }
 
 .clickable {
@@ -73,6 +75,17 @@
   display: none;
 }
 
+.icon-block._8px {
+  width: 8px;
+  height: 8px;
+  min-height: 8px;
+  min-width: 8px;
+}
+
+.icon-block._8px.sort {
+  position: relative;
+}
+
 .icon-embed {
   display: flex;
   width: 100%;
@@ -97,53 +110,38 @@
   bottom: 0%;
 }
 
-.jder-filter-content {
+.icon-embed.sort-filled {
   position: absolute;
-  z-index: 99;
+  left: 0%;
+  top: 0%;
+  right: 0%;
+  bottom: 0%;
 
-  overflow: hidden;
-
-  border-radius: 8px;
-
-  background-color: var(--white);
-
-  box-shadow: 0 6px 30px 0 hsla(0, 0.00%, 0.00%, 0.10);
+  color: var(--yellow-600);
 }
 
-.jdet-filter-content-inner {
-  display: flex;
-  flex-direction: column;
+.text-blue-500 {
+  color: hsla(206.95652173913044, 57.50%, 47.06%, 1.00);
 }
 
-.text-block {
-  padding: 8px 16px;
+.text-underline {
+  transition: all 250ms ease;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
-.cv-sort-label {
-  padding: 5px 10px 4px;
-  border-radius: 4px;
-  background-color: var(--grey-100);
+.text-underline:hover {
+  opacity: 0.7;
 }
 
-.cv-filter-count {
-  padding-right: 5px;
-  padding-left: 5px;
-  border-radius: 100px;
-  background-color: var(--blue-500);
-  color: var(--white);
+@media screen and (max-width: 991px) {
+  .text-blue-500.tablet-left-auto {
+    margin-left: auto;
+  }
 }
 
-.cv-tab-filter-right {
-  display: flex;
-  margin-left: auto;
-  justify-content: flex-end;
-  align-items: stretch;
-  grid-column-gap: 10px;
-  grid-row-gap: 10px;
-}
-
-.cv-upload-icon-block {
-  padding: 6px 10px;
-  border-radius: 4px;
-  background-color: var(--grey-100);
+@media screen and (max-width: 991px) {
+  .tablet-left-auto {
+    margin-left: auto;
+  }
 }
