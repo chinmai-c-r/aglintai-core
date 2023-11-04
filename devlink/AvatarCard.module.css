@@ -1,12 +1,8 @@
 .avatar-assesment-slot {
   position: relative;
-
-  overflow: hidden;
   width: 227px;
   height: 168px;
-
   border-radius: 10px;
-
   cursor: pointer;
 }
 
@@ -137,4 +133,44 @@
 
   border: 1px solid #e9ebed;
   border-radius: 10px;
+}
+
+.video-icon-wrap {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  right: auto;
+  bottom: auto;
+  z-index: 2;
+
+  display: flex;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 4px;
+
+  background-color: white;
+}
+
+.checkbox-wrap-avatar-card {
+  position: absolute;
+  left: auto;
+  top: 10px;
+  right: 10px;
+  bottom: auto;
+  z-index: 2;
+
+  display: flex;
+  width: 16px;
+  height: 16px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  border: 2px solid var(--grey-200);
+  border-radius: 4px;
 }
