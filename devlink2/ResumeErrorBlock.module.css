@@ -1,5 +1,6 @@
 .cl-resume-error-block {
   display: flex;
+  margin-top: 64px;
   padding: 16px;
   flex-direction: column;
   align-items: center;
