@@ -1,5 +1,6 @@
 import { Stack, Typography } from '@mui/material';
 import axios from 'axios';
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 
@@ -15,6 +16,8 @@ import {
 } from '@/devlink';
 import UITextField from '@/src/components/Common/UITextField';
 import { useAuthDetails } from '@/src/context/AuthContext/AuthContext';
+import { useIntegration } from '@/src/context/IntegrationProvider/IntegrationProvider';
+import { STATE_LEVER_DIALOG } from '@/src/context/IntegrationProvider/utils';
 import { useJobs } from '@/src/context/JobsContext';
 import { ScrollList } from '@/src/utils/framer-motions/Animation';
 import { pageRoutes } from '@/src/utils/pageRouting';
@@ -22,24 +25,13 @@ import { supabase } from '@/src/utils/supabaseClient';
 import toast from '@/src/utils/toast';
 
 import FetchingJobsLever from './Loader';
-import { STATE_LEVER_DIALOG } from '../EmptyJobDashboard';
+import { createJobApplications, createJobObject, createLeverJobReference, fetchAllJobs, getLeverStatusColor } from './utils';
 import LoaderLever from '../Loader';
-import {
-  createJobApplications,
-  createJobObject,
-  createLeverJobReference,
-  fetchAllJobs,
-  getLeverStatusColor,
-  POSTED_BY,
-} from '../utils';
+import { POSTED_BY } from '../utils';
 
-export function LeverModalComp({
-  state,
-  handleClose,
-  setState,
-  setIsLeverOpen,
-}) {
+export function LeverModalComp() {
   const { recruiter, setRecruiter } = useAuthDetails();
+  const { setIntegration, integration, handleClose } = useIntegration();
   const router = useRouter();
   const { jobsData, handleJobRead } = useJobs();
   const [leverPostings, setLeverPostings] = useState([]);
@@ -77,7 +69,11 @@ export function LeverModalComp({
 
   const importLever = async () => {
     try {
-      setState(STATE_LEVER_DIALOG.IMPORTING);
+      setIntegration((prev) => ({
+        ...prev,
+        lever: { open: true, step: STATE_LEVER_DIALOG.IMPORTING },
+      }));
+
       const dbJobs = await createJobObject(selectedLeverPostings, recruiter);
       const { data: newJobs, error } = await supabase
         .from('public_jobs')
@@ -109,7 +105,11 @@ export function LeverModalComp({
         });
         await createJobApplications(jobsObj, recruiter.lever_key);
         await handleJobRead();
-        setIsLeverOpen(false);
+        setIntegration((prev) => ({
+          ...prev,
+          lever: { open: false, step: STATE_LEVER_DIALOG.IMPORTING },
+        }));
+
         toast.success('Jobs Imported Successfully');
         router.push(`${pageRoutes.JOBS}?status=published`);
       } else {
@@ -134,8 +134,10 @@ export function LeverModalComp({
         isInitial: true,
       });
       if (response.status === 200 && response.data.data) {
-        setState(STATE_LEVER_DIALOG.FETCHING);
-
+        setIntegration((prev) => ({
+          ...prev,
+          lever: { open: true, step: STATE_LEVER_DIALOG.FETCHING },
+        }));
         const responseRec = await axios.post('/api/lever/saveApiKey', {
           recruiterId: recruiter.id,
           apiKey: apiRef.current.value,
@@ -146,22 +148,36 @@ export function LeverModalComp({
           setLeverPostings(response.data.data);
           setInitialFetch(false);
           setTimeout(() => {
-            setState(STATE_LEVER_DIALOG.LISTJOBS);
+            setIntegration((prev) => ({
+              ...prev,
+              lever: { open: true, step: STATE_LEVER_DIALOG.LISTJOBS },
+            }));
           }, 1000);
         }
       } else {
-        setState(STATE_LEVER_DIALOG.ERROR);
+        setIntegration((prev) => ({
+          ...prev,
+          lever: { open: true, step: STATE_LEVER_DIALOG.ERROR },
+        }));
       }
     } catch (error) {
-      setState(STATE_LEVER_DIALOG.ERROR);
+      setIntegration((prev) => ({
+        ...prev,
+        lever: { open: true, step: STATE_LEVER_DIALOG.ERROR },
+      }));
     }
   };
 
   return (
     <IntegrationModal
+      slotLogo={
+        <>
+          <Image src={'/images/ats/lever.png'} width={120} height={34} alt='' />
+        </>
+      }
       slotApiKey={
-        state === STATE_LEVER_DIALOG.API ||
-        state === STATE_LEVER_DIALOG.ERROR ? (
+        integration.lever.step === STATE_LEVER_DIALOG.API ||
+        integration.lever.step === STATE_LEVER_DIALOG.ERROR ? (
           <LeverApiKey
             onClickSupport={{
               onClick: () => {
@@ -171,7 +187,7 @@ export function LeverModalComp({
                 );
               },
             }}
-            isApiWrong={state === STATE_LEVER_DIALOG.ERROR}
+            isApiWrong={integration.lever.step === STATE_LEVER_DIALOG.ERROR}
             slotSearch={
               <UITextField
                 ref={apiRef}
@@ -187,7 +203,7 @@ export function LeverModalComp({
               },
             }}
           />
-        ) : state === STATE_LEVER_DIALOG.FETCHING ? (
+        ) : integration.lever.step === STATE_LEVER_DIALOG.FETCHING ? (
           <LeverFetching
             slotLottie={
               <Stack
@@ -199,7 +215,7 @@ export function LeverModalComp({
               </Stack>
             }
           />
-        ) : state === STATE_LEVER_DIALOG.LISTJOBS ? (
+        ) : integration.lever.step === STATE_LEVER_DIALOG.LISTJOBS ? (
           <Stack
             justifyContent={'flex-start'}
             height={'100%'}
@@ -320,7 +336,7 @@ export function LeverModalComp({
               }
             />
           </Stack>
-        ) : state === STATE_LEVER_DIALOG.IMPORTING ? (
+        ) : integration.lever.step === STATE_LEVER_DIALOG.IMPORTING ? (
           <LoadingJobsAts
             textAtsCompany={'Lever'}
             textJobCount={
