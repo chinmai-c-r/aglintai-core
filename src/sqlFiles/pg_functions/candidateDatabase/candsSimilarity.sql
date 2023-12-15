@@ -1,3 +1,4 @@
+-- not being used using reference only
 DROP FUNCTION IF EXISTS calc_sim_score;
 
 CREATE FUNCTION calc_sim_score (
