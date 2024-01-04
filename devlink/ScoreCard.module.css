@@ -260,6 +260,10 @@
   grid-row-gap: 10px;
 }
 
+.add-skill-required {
+  margin-top: 6px;
+}
+
 .add-button-wrap {
   display: flex;
   margin-top: 15px;
