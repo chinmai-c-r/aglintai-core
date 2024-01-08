@@ -24,8 +24,8 @@ export const initialCandidatesContext: CandidatesContext = {
 };
 
 export const createCandidateDbAction = async (
-  candidate: CandidateCreateAction['inputData'],
-  signal?: CandidateCreateAction['signal'],
+  candidate: CandidateCreateAction['request']['inputData'],
+  signal?: CandidateCreateAction['request']['signal'],
 ) => {
   const timerSignal = new AbortController();
   const timeout = setTimeout(() => timerSignal.abort(), 60000);
@@ -40,8 +40,8 @@ export const createCandidateDbAction = async (
 };
 
 export const bulkCreateCandidateDbAction = async (
-  candidates: CandidateBulkCreateAction['inputData'],
-  signal?: CandidateBulkCreateAction['signal'],
+  candidates: CandidateBulkCreateAction['request']['inputData'],
+  signal?: CandidateBulkCreateAction['request']['signal'],
 ) => {
   if (candidates && candidates.length !== 0) {
     const timerSignal = new AbortController();
@@ -59,7 +59,7 @@ export const bulkCreateCandidateDbAction = async (
 };
 
 export const readCandidatesDbAction = async (
-  signal?: CandidateReadAction['signal'],
+  signal?: CandidateReadAction['request']['signal'],
 ) => {
   const timerSignal = new AbortController();
   const timeout = setTimeout(() => timerSignal.abort(), 60000);
@@ -73,8 +73,8 @@ export const readCandidatesDbAction = async (
 };
 
 export const updateCandidateDbAction = async (
-  candidate: CandidateUpdateAction['inputData'],
-  signal?: CandidateUpdateAction['signal'],
+  candidate: CandidateUpdateAction['request']['inputData'],
+  signal?: CandidateUpdateAction['request']['signal'],
 ) => {
   const timerSignal = new AbortController();
   const timeout = setTimeout(() => timerSignal.abort(), 60000);
@@ -89,8 +89,8 @@ export const updateCandidateDbAction = async (
 };
 
 export const bulkUpdateCandidateDbAction = async (
-  candidates: CandidateBulkUpdateAction['inputData'],
-  signal?: CandidateBulkUpdateAction['signal'],
+  candidates: CandidateBulkUpdateAction['request']['inputData'],
+  signal?: CandidateBulkUpdateAction['request']['signal'],
 ) => {
   const timerSignal = new AbortController();
   const timeout = setTimeout(() => timerSignal.abort(), 60000);
@@ -105,8 +105,8 @@ export const bulkUpdateCandidateDbAction = async (
 };
 
 export const deleteCandidateDbAction = async (
-  candidateId: CandidateDeleteAction['inputData'],
-  signal?: CandidateDeleteAction['signal'],
+  candidateId: CandidateDeleteAction['request']['inputData'],
+  signal?: CandidateDeleteAction['request']['signal'],
 ) => {
   const timerSignal = new AbortController();
   const timeout = setTimeout(() => timerSignal.abort(), 60000);
