@@ -1,6 +1,5 @@
 .div-block-562 {
   position: relative;
-  display: flex;
   grid-column-gap: 36px;
   grid-row-gap: 36px;
 }
@@ -529,6 +528,10 @@
   z-index: 1;
 }
 
+.icons.hide {
+  display: none;
+}
+
 .slot-drag-drop-video {
   display: flex;
   width: 100%;
@@ -558,149 +561,4 @@
 
   width: 0px;
   height: 0px;
-}
-
-.accessment-wrap {
-  margin-top: 50px;
-}
-
-.accessment-desc {
-  max-width: 553px;
-  margin-top: 8px;
-  color: #68737d;
-}
-
-.new-screen-welcome {
-  margin-top: 40px;
-}
-
-.div-block-555 {
-  margin-top: 16px;
-  padding-top: 10px;
-  border: 1px solid #e9ebed;
-  border-radius: 10px;
-}
-
-.new-screen-assememnt-question {
-  margin-top: 70px;
-}
-
-.div-block-542 {
-  display: flex;
-  align-items: center;
-  grid-column-gap: 3px;
-  grid-row-gap: 3px;
-}
-
-.skill-based-question-wrap {
-  display: flex;
-  margin-top: 30px;
-  flex-direction: column;
-  grid-column-gap: 0px;
-  grid-row-gap: 0px;
-}
-
-.mt-60 {
-  margin-top: 60px;
-}
-
-.expiration-duration-wrap {
-  display: flex;
-  align-items: center;
-  grid-column-gap: 10px;
-  grid-row-gap: 10px;
-}
-
-.expiration-duration-wrap.mt-7 {
-  margin-top: 7px;
-}
-
-.expiration-duration-wrap.mt-17 {
-  margin-top: 17px;
-}
-
-.width-210 {
-  width: 210px;
-}
-
-.width-210.flex-expiration {
-  display: flex;
-  justify-content: space-between;
-}
-
-.div-block-575 {
-  width: 40px;
-  height: 40px;
-}
-
-.div-block-576 {
-  width: 40px;
-  height: 40px;
-}
-
-.job-details-button-wrappers {
-  display: flex;
-  margin-top: 50px;
-}
-
-.job-details-button-wrappers.remove-bottom {
-  margin-top: 0px;
-}
-
-.job-details-button-wrappers.remove-bottom.mt-30 {
-  margin-top: 30px;
-}
-
-.job-details-button-wrappers.hide {
-  display: none;
-}
-
-.proceed-to-apply {
-  position: relative;
-}
-
-.blue-process-button {
-  display: flex;
-  padding: 10px 16px;
-  align-items: center;
-  grid-column-gap: 8px;
-  grid-row-gap: 8px;
-
-  border-radius: 4px;
-
-  background-color: #1f73b7;
-
-  transition: all 250ms ease;
-
-  color: white;
-
-  cursor: pointer;
-}
-
-.blue-process-button:hover {
-  opacity: 0.8;
-}
-
-.grey-disable-process-button {
-  position: absolute;
-  left: 0%;
-  top: 0%;
-  right: 0%;
-  bottom: 0%;
-
-  display: flex;
-  padding: 10px 16px;
-  align-items: center;
-  grid-column-gap: 8px;
-  grid-row-gap: 8px;
-
-  border-radius: 4px;
-
-  background-color: #e9ebed;
-
-  color: #c2c8cc;
-}
-
-.div-block-565 {
-  padding-bottom: 60px;
 }
