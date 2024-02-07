@@ -20,7 +20,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 
 export default handler;
 
-async function refreshAccessToken(refreshToken, clientId, clientSecret) {
+export async function refreshAccessToken(refreshToken, clientId, clientSecret) {
   const tokenEndpoint = 'https://oauth2.googleapis.com/token';
 
   const requestBody = new URLSearchParams();
