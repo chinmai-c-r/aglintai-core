@@ -18,11 +18,25 @@
   cursor: pointer;
 }
 
+@media screen and (min-width: 1440px) {
+
+}
+
 .suggetion_card:hover {
   background-color: #fff7ed;
   box-shadow: 3px 4px 5px 0 hsla(0, 0.00%, 0.00%, 0.08);
   transform: translate(0px, -4px);
   color: #703815;
+}
+
+.suggetion_card.isfixed {
+  width: 32.5%;
+  flex: 0 0 auto;
+}
+
+.suggetion_card.isfixed:hover {
+  box-shadow: none;
+  transform: none;
 }
 
 .send_icon {
