@@ -6,4 +6,5 @@ declare function WidgetPanelCard(props: {
   textPanelName?: React.ReactNode;
   textMemberCount?: React.ReactNode;
   slotAvatarGroup?: Types.Devlink.Slot;
+  onClickCard?: Types.Devlink.RuntimeProps;
 }): React.JSX.Element;
