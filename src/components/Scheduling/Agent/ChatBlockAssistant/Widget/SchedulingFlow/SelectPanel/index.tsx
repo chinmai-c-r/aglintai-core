@@ -38,7 +38,7 @@ function SelectPanel({
     setTimeout(() => {
       setLoading(false);
       addMessageToChatHistory(message, selectedPanel);
-    }, 1500);
+    }, 1000);
   };
 
   const addMessageToChatHistory = (
