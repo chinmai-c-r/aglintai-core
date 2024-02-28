@@ -187,6 +187,10 @@
   position: relative;
 }
 
+.text-red-600 {
+  color: hsla(354.90196078431376, 60.00%, 50.00%, 1.00);
+}
+
 .sidebar_close {
   display: flex;
   align-items: center;
@@ -291,6 +295,15 @@
   flex-direction: column;
   grid-column-gap: 10px;
   grid-row-gap: 10px;
+}
+
+.ps_input_slot.is_grid {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-column-gap: 16px;
+  grid-row-gap: 16px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto;
 }
 
 .sidebar_button_wrap {
