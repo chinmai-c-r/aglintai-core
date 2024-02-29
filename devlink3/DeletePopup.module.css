@@ -4,7 +4,7 @@
 
   display: flex;
   overflow: hidden;
-  width: 460px;
+  width: 425px;
   padding: 16px;
   flex-direction: column;
   grid-column-gap: 20px;
@@ -30,6 +30,10 @@
 
 .embed_flex-2 {
   display: flex;
+}
+
+.embed_flex-2.cursor {
+  cursor: pointer;
 }
 
 .fw-semibold {
@@ -68,6 +72,12 @@
 
 .text-gray-600 {
   color: hsla(208.57142857142856, 9.17%, 44.90%, 1.00);
+}
+
+.slot_widget {
+  display: flex;
+  grid-column-gap: 10px;
+  grid-row-gap: 10px;
 }
 
 .buttn_flex {
