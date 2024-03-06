@@ -78,8 +78,7 @@ function SchedulingSettings({ setSaving }) {
   const selectStartTime = (value: any, i: number) => {
     setWorkingHours((pre) => {
       const data = pre;
-      data[Number(i)].timeRange.startTime =
-        `${dayjs(value).hour()}:${dayjs(value).minute()}`;
+      data[Number(i)].timeRange.startTime = `${dayjs(value).format('HH:MM')}`;
       return [...data];
     });
   };
@@ -87,8 +86,7 @@ function SchedulingSettings({ setSaving }) {
   const selectEndTime = (value: any, i: number) => {
     setWorkingHours((pre) => {
       const data = pre;
-      data[Number(i)].timeRange.endTime =
-        `${dayjs(value).hour()}:${dayjs(value).minute()}`;
+      data[Number(i)].timeRange.endTime = `${dayjs(value).format('HH:MM')}`;
       return [...data];
     });
   };
@@ -304,14 +302,14 @@ function SchedulingSettings({ setSaving }) {
                             onClick: () => {
                               setWorkingHours((pre) => {
                                 const data = pre;
-                                data[Number(i)].isDayOff =
-                                  !data[Number(i)].isDayOff;
+                                data[Number(i)].isWorkDay =
+                                  !data[Number(i)].isWorkDay;
 
                                 return [...data];
                               });
                             },
                           }}
-                          isChecked={day.isDayOff}
+                          isChecked={day.isWorkDay}
                           text={capitalize(day.day)}
                         />
                       }
@@ -385,7 +383,11 @@ function SchedulingSettings({ setSaving }) {
                 horizontal: 'left',
               }}
             >
-              <DateSelect selectedDates={daysOff} dateRef={dateRef} getDate={getDate} />
+              <DateSelect
+                selectedDates={daysOff}
+                dateRef={dateRef}
+                getDate={getDate}
+              />
             </Popover>
           </>
         }
