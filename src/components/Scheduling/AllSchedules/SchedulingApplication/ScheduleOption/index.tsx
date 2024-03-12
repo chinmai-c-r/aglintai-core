@@ -38,6 +38,9 @@ function SchedulingOptionComp() {
                           textTime={`${dayjs(pl.start_time).format('hh:mm A')} - ${dayjs(pl.end_time).format('hh:mm A')}`}
                           textTitle={pl.module_name}
                           key={ind}
+                          textBreakTime={
+                            pl.isBreak ? `${pl.duration} Minutes` : ''
+                          }
                           isTitleVisible={!pl.isBreak}
                           isBreakVisible={pl.isBreak}
                           slotMember={
