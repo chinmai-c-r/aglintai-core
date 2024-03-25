@@ -71,7 +71,7 @@ function FilterInterviewModule() {
         onClickStatus={{
           onClick: handleClick,
         }}
-        textLabel={'Interview Panels'}
+        textLabel={'Interview Module'}
         slotRightIcon={
           <Stack>
             <svg
@@ -118,9 +118,7 @@ function FilterInterviewModule() {
                 spacing={1}
               >
                 <Checkbox
-                  isChecked={filter.panel_ids.includes(
-                    mod.id,
-                  )}
+                  isChecked={filter.panel_ids.includes(mod.id)}
                   onClickCheck={{
                     onClick: () => {
                       handleFilterClick(mod.id);
