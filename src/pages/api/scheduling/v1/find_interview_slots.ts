@@ -1,10 +1,4 @@
 /* eslint-disable no-console */
-import dayjs from 'dayjs';
-
-var utc = require('dayjs/plugin/utc');
-var timezone = require('dayjs/plugin/timezone');
-dayjs.extend(utc);
-dayjs.extend(timezone);
 import { has } from 'lodash';
 import { NextApiRequest, NextApiResponse } from 'next';
 
@@ -18,11 +12,10 @@ export type BodyParams = {
   session_ids: string[];
   recruiter_id: string;
   start_date: string;
-  end_date: string;
   user_tz: string;
 };
 
-const required_fields = ['recruiter_id', 'start_date', 'end_date'];
+const required_fields = ['recruiter_id', 'start_date'];
 
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
   try {
@@ -30,7 +23,6 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
       session_ids,
       recruiter_id,
       start_date,
-      end_date,
       user_tz = 'Asia/colombo',
     } = req.body as BodyParams;
 
@@ -40,8 +32,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
       }
     });
 
-    const dayjs_start_date = convertDateFormatToDayjs(start_date);
-    const dayjs_end_date = convertDateFormatToDayjs(end_date);
+    const dayjs_curr_date_date = convertDateFormatToDayjs(start_date);
 
     const { company_cred, all_inters, ses_with_ints, comp_schedule_setting } =
       await find_api_details(session_ids, recruiter_id);
@@ -56,21 +47,20 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
         shedule_settings: i.scheduling_settings,
         tokens: i.schedule_auth as any,
       })),
-      dayjs_start_date,
-      dayjs_end_date,
+      dayjs_curr_date_date,
+      dayjs_curr_date_date,
       user_tz,
     );
 
-    const all_combs = findMultiDaySlots(
+    const { findCurrentDayPlan } = findMultiDaySlots(
       ses_with_ints,
       intervs_details_with_events,
-      dayjs_start_date,
-      dayjs_end_date,
       user_tz,
       comp_schedule_setting,
     );
+    const curr_day_plans = findCurrentDayPlan(dayjs_curr_date_date);
 
-    return res.status(200).json(all_combs);
+    return res.status(200).json(curr_day_plans);
   } catch (error) {
     console.log(error);
     return res.status(500).send(error.message);
