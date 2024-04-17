@@ -112,11 +112,16 @@
 }
 
 .div-block-1514 {
+  position: relative;
   overflow: auto;
   max-height: 310px;
 }
 
 .div-block-1507 {
+  position: sticky;
+  top: 0px;
+  z-index: 2;
+
   display: grid;
   grid-auto-flow: row dense;
   grid-auto-columns: 1fr;
@@ -124,6 +129,16 @@
   grid-template-rows: auto;
 
   border-bottom: 1px solid #eaf1f3;
+
+  background-color: white;
+}
+
+.div-block-1507.progress {
+  position: sticky;
+  top: 0px;
+  z-index: 2;
+  grid-template-columns: 25% 25% 50%;
+  background-color: white;
 }
 
 .div-block-1508 {
@@ -134,6 +149,14 @@
   .div-block-1508 {
     padding: 16px;
   }
+}
+
+.div-block-1508.progress {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  grid-column-gap: 8px;
+  grid-row-gap: 8px;
 }
 
 .text-grey-500 {
