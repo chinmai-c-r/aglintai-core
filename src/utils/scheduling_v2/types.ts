@@ -1,8 +1,10 @@
 import { Dayjs } from 'dayjs';
 
-import { schedulingSettingType } from '@/src/components/Scheduling/Settings/types';
-
-import { CalendarEvent, ScheduleAuthType } from '../schedule-utils/types';
+import {
+  CalendarEvent,
+  ScheduleAuthType,
+} from '@/src/types/schedulingTypes/calEvent.types';
+import { schedulingSettingType } from '@/src/types/schedulingTypes/scheduleSetting';
 
 export type InterDetailsType = {
   tokens: ScheduleAuthType | null;
