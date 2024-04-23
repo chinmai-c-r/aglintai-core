@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 import MuiAvatar from '@/src/components/Common/MuiAvatar';
-import { useInterviewDetailsContext } from '@/src/context/InterviewDetails';
 
 function CameraHolder() {
-  const { candidateDetails } = useInterviewDetailsContext();
+  // const { candidateDetails } = useInterviewDetailsContext();
   const videoRef = useRef(null);
   const mediaStreamRef = useRef(null);
   const [cameraFailed, setCamaraFailed] = useState(false);
@@ -42,13 +41,13 @@ function CameraHolder() {
     <>
       {cameraFailed ? (
         <MuiAvatar
-          src={candidateDetails.profile_image}
+          src={'/'}
           // src={undefined}
           fontSize={'200px'}
           height={'calc(100% - 245px)'}
           width={'100%'}
           variant={'rounded'}
-          level={candidateDetails && candidateDetails?.first_name}
+          level={'name'}
         />
       ) : (
         <video

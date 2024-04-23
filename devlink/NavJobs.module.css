@@ -186,5 +186,25 @@
 }
 
 .nav-bar-icon-hover.message {
+  display: none;
   width: 160px;
+}
+
+.nav-bar-icon-hover.schedule {
+  width: 85px;
+}
+
+.nav-bar-icon-hover.schedule-copy {
+  display: none;
+  width: 90px;
+  justify-content: center;
+}
+
+.nav-bar-icon-hover.phone-screen {
+  display: none;
+  width: 135px;
+}
+
+.nav-bar-icon-hover.integration {
+  width: 94px;
 }
