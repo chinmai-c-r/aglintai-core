@@ -11,9 +11,11 @@ import { assigneeType } from '../../../utils';
 function AssigneeList({
   selectedAssignee,
   setSelectedAssignee,
+  onChange,
 }: {
   selectedAssignee: assigneeType;
   setSelectedAssignee: (x: assigneeType) => void;
+  onChange?: any;
 }) {
   const { assignerList } = useTaskStatesContext();
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -78,6 +80,7 @@ function AssigneeList({
                 onClick={() => {
                   setSelectedAssignee(ele);
                   handleClose();
+                  onChange(ele);
                 }}
               >
                 <AssigneeChip assigneeId={ele.user_id} />
