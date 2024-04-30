@@ -2,10 +2,7 @@
 /* eslint-disable no-console */
 import { NextApiRequest, NextApiResponse } from 'next';
 
-import {
-  scheduleWithAgent,
-  scheduleWithAgentWithoutTaskId,
-} from '@/src/components/Scheduling/AllSchedules/SchedulingApplication/utils';
+import { scheduleWithAgent } from '@/src/components/Scheduling/AllSchedules/SchedulingApplication/utils';
 import { supabaseAdmin } from '@/src/utils/supabase/supabaseAdmin';
 
 export interface ApiBodyParamsScheduleAgent {
@@ -68,21 +65,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
         trigger_count,
       });
     } else {
-      resAgent = await scheduleWithAgentWithoutTaskId({
-        application_id,
-        dateRange,
-        recruiter_id,
-        recruiter_user_name,
-        session_ids,
-        type: type,
-        candidate_name: candidate_name,
-        company_name: company_name,
-        rec_user_email,
-        rec_user_phone,
-        rec_user_id,
-        supabase: supabaseAdmin,
-        user_tz,
-      });
+      console.log('no task id');
     }
 
     return res.status(200).send(resAgent);
