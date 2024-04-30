@@ -44,23 +44,30 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
       trigger_count,
     } = req.body as ApiBodyParamsScheduleAgent;
 
-    const resAgent = await scheduleWithAgent({
-      application_id,
-      dateRange,
-      recruiter_id,
-      recruiter_user_name,
-      session_ids,
-      task_id: task_id,
-      type: type,
-      candidate_name: candidate_name,
-      company_name: company_name,
-      rec_user_email,
-      rec_user_phone,
-      rec_user_id,
-      supabase: supabaseAdmin,
-      user_tz,
-      trigger_count,
-    });
+    let resAgent = null;
+
+    if (task_id) {
+      resAgent = await scheduleWithAgent({
+        application_id,
+        dateRange,
+        recruiter_id,
+        recruiter_user_name,
+        session_ids,
+        task_id: task_id,
+        type: type,
+        candidate_name: candidate_name,
+        company_name: company_name,
+        rec_user_email,
+        rec_user_phone,
+        rec_user_id,
+        supabase: supabaseAdmin,
+        user_tz,
+        trigger_count,
+      });
+    } else {
+      console.log('no task id');
+      return res.status(200).send('no task id');
+    }
 
     return res.status(200).send(resAgent);
   } catch (error) {
