@@ -57,6 +57,7 @@ function RescheduleSlot() {
             isEditIconVisible={false}
             gridStyle='1fr 1.7fr 0fr'
             users={ses.users}
+            currentSession={ses}
           />
         );
       })}
