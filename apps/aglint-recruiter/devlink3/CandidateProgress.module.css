@@ -1,18 +1,23 @@
 .candidate-progress-stat {
   display: flex;
   overflow: hidden;
+  width: 100%;
 }
 
 .cp-tail-wrap {
   position: relative;
   display: flex;
-  width: 34px;
+  width: 45px;
   background-color: var(--white);
+}
+
+.code-embed-3 {
   transform: translate(-2px, 0px);
+  color: var(--neutral-2);
 }
 
 .code-embed {
-  transform: translate(-28px, 0px);
+  transform: translate(-29px, 0px);
   color: var(--neutral-2);
 }
 
@@ -28,8 +33,4 @@
   grid-row-gap: var(--space-1);
 
   background-color: var(--neutral-2);
-}
-
-.code-embed-2 {
-  color: var(--neutral-2);
 }
