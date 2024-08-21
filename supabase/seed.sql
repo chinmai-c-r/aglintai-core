@@ -2092,7 +2092,6 @@ INSERT INTO "public"."office_locations" ("id", "city", "line1", "line2", "region
 	(6, 'San Francisco', '456 Market Street', 'Suite 1000', 'California', 'San Francisco', '94105', 'America/Los_Angeles (GMT-08:00)', true, '1a12a488-c3f3-462b-8b3b-ea429e4f7fdc', '', NULL),
 	(7, 'New York', '789 Madison Avenue', ' 5th Floor', 'New York', 'United States', '10022', 'America/New_York (GMT-05:00)', false, '1a12a488-c3f3-462b-8b3b-ea429e4f7fdc', '', NULL);
 
-
 --
 -- Data for Name: recruiter_user; Type: TABLE DATA; Schema: public; Owner: postgres
 --
