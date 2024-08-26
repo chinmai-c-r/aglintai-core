@@ -15,7 +15,6 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
     );
     await updateUser({
       user_id,
-      syncToken: user.calendar_sync.syncToken,
     });
     return res.status(200).json(resp);
   } catch (err) {
@@ -24,21 +23,11 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 };
 export default handler;
 
-const updateUser = async ({
-  user_id,
-  syncToken,
-}: {
-  user_id: string;
-  syncToken: string;
-}) => {
+const updateUser = async ({ user_id }: { user_id: string }) => {
   await supabaseAdmin
     .from('recruiter_user')
     .update({
-      calendar_sync: {
-        syncToken: syncToken,
-        resourceId: null,
-        channelId: null,
-      },
+      calendar_sync: null,
     })
     .eq('user_id', user_id)
     .throwOnError();
