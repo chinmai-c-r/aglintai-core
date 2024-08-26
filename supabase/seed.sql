@@ -7861,21 +7861,6 @@ INSERT INTO "public"."company_email_template" ("id", "created_at", "recruiter_id
 -- Data for Name: env; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO "public"."env" ("id", "created_at", "name", "value") VALUES
-	(1, '2023-11-24 10:41:52.822172+00', 'greenhouse-batchsave', 'https://dev.aglinthq.com/api/greenhouse/batchsave'),
-	(2, '2023-11-24 10:47:57.309349+00', 'resumecron-batchscore', 'https://dev.aglinthq.com/api/resumecron/batchscore'),
-	(3, '2023-12-05 09:25:08.821463+00', 'ashby-sync', 'https://dev.aglinthq.com/api/ashby/cron'),
-	(4, '2023-12-05 11:14:21.458768+00', 'ashby-application', 'https://dev.aglinthq.com/api/ashby/batchsave'),
-	(5, '2023-12-07 07:30:37.973118+00', 'lever-sync', 'https://dev.aglinthq.com/api/lever/candidateSync'),
-	(6, '2024-01-04 08:04:59.305112+00', 'greenhouse-sync', 'https://dev.aglinthq.com/api/greenhouse/candidatesync'),
-	(7, '2024-01-10 05:44:58.784836+00', 'overview-handler', 'https://dev.aglinthq.com/api/google/overview-handler'),
-	(8, '2024-01-23 06:37:08.704835+00', 'outreach-handler', 'https://dev.aglinthq.com/api/candidatedb/cron'),
-	(9, '2024-01-23 09:28:35.534116+00', 'email-handler-candidatedb', 'https://dev.aglinthq.com/api/candidatedb/cron-email-sender'),
-	(10, '2024-04-21 17:34:29.23913+00', 'scheduler-cron', 'https://dev.aglinthq.com/api/scheduling/cron/trigger'),
-	(11, '2024-07-05 10:22:49.38334+00', 'workflow-cron', 'https://dev.aglinthq.com/api/workflow-cron'),
-	(12, '2024-07-05 10:24:58.507544+00', 'recruiter-pre-seed', 'https://dev.aglinthq.com/api/pre-seed');
-
-
 --
 -- Data for Name: integrations; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -9588,9 +9573,6 @@ SELECT pg_catalog.setval('"public"."departments_id_seq"', 35, true);
 --
 -- Name: env_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
-
-SELECT pg_catalog.setval('"public"."env_id_seq"', 1, false);
-
 
 --
 -- Name: logs_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
