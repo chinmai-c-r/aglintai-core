@@ -10,6 +10,12 @@ type WorkflowCopyType = {
   };
 };
 export const workflowCopy: WorkflowCopyType = {
+  CHOOSE_SCHEDULE_FLOW: {
+    present: '',
+    error: '',
+    past: '',
+    future: 'Select Schedule Flow',
+  },
   CANCEL_AVAIL_REQ: {
     past: 'The availability request was cancelled.',
     present: 'The availability request is being cancelled.',
@@ -112,5 +118,26 @@ export const workflowCopy: WorkflowCopyType = {
     present: 'Replacing an alternative interviewer.',
     future: 'An alternative interviewer will be replaced.',
     error: 'There was an error replacing the alternative interviewer.',
+  },
+  SEND_INTERVIEWER_ATTENDANCE_RSVP: {
+    past: "The Slack RSVP for the interviewer's attendance was sent.",
+    present: "Sending Slack RSVP for the interviewer's attendance.",
+    future: "The Slack RSVP for the interviewer's attendance will be sent.",
+    error:
+      "There was an error sending the Slack RSVP for the interviewer's attendance.",
+  },
+  SCHEDULE_FIRST_FOLLOWUP_AVAILABILITY_LINK: {
+    past: 'The availability link for the first follow-up has been scheduled.',
+    present: 'Scheduling the availability link for the first follow-up.',
+    future: 'The availability link for the first follow-up will be scheduled.',
+    error:
+      'An error occurred while scheduling the availability link for the first follow-up.',
+  },
+  SCHEDULE_FIRST_FOLLOWUP_SELF_SCHEDULE: {
+    past: 'The follow-up email for self-scheduling has been scheduled.',
+    present: 'Scheduling the follow-up email for self-scheduling.',
+    future: 'The follow-up email for self-scheduling will be scheduled.',
+    error:
+      'An error occurred while scheduling the follow-up email for self-scheduling.',
   },
 };
