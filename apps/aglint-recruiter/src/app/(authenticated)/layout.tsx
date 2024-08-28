@@ -1,8 +1,8 @@
 'use client';
 import { ReactNode } from 'react';
 
-import AuthProvider from '@/src/context/AuthContextPro/AuthContext';
+import { PrivateProviders } from '@/src/context/Providers';
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <AuthProvider>{children}</AuthProvider>;
+  return <PrivateProviders appRouter>{children}</PrivateProviders>;
 }
