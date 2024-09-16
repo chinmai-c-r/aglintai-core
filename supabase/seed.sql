@@ -68272,26 +68272,10 @@ VALUES
 --
 -- Data for Name: recruiter_preferences; Type: TABLE DATA; Schema: public; Owner: postgres
 --
-INSERT INTO
-	"public"."recruiter_preferences" (
-		"recruiter_id",
-		"scoring",
-		"greenhouse",
-		"about",
-		"banner_image",
-		"company_images",
-		"greetings"
-	)
-VALUES
-	(
-		'1a12a488-c3f3-462b-8b3b-ea429e4f7fdc',
-		true,
-		true,
-		NULL,
-		NULL,
-		NULL,
-		NULL
-	);
+
+INSERT INTO "public"."recruiter_preferences" ("recruiter_id", "scoring", "ats", "about", "banner_image", "company_images", "greetings") VALUES
+	('1a12a488-c3f3-462b-8b3b-ea429e4f7fdc', true, 'Greenhouse', NULL, NULL, NULL, NULL);
+
 
 --
 -- Data for Name: roles; Type: TABLE DATA; Schema: public; Owner: postgres
