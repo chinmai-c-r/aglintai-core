@@ -10,13 +10,10 @@ import {
 } from 'lucide-react';
 import React from 'react';
 
-interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
-  activeTab: string;
-  setActiveTab: any;
-  // setActiveTab: (tab: string) => void;
-}
+import { useRouterPro } from '@/hooks/useRouterPro';
 
-export default function Component({ activeTab, setActiveTab }: SidebarProps) {
+export default function Component() {
+  const { queryParams, setQueryParams } = useRouterPro<{ tab: string }>();
   const navItems = [
     {
       title: 'Interview Metrics',
@@ -54,23 +51,24 @@ export default function Component({ activeTab, setActiveTab }: SidebarProps) {
     //   value: "interviewConsistency"
     // },
   ];
-
   return (
     <div className='space-y-1'>
-      {navItems.map((item) => (
-        <Button
-          key={item.value}
-          variant={activeTab === item.value ? 'secondary' : 'ghost'}
-          onClick={() => setActiveTab(item.value)}
-          className={cn(
-            'w-full justify-start',
-            activeTab === item.value ? 'bg-muted hover:bg-muted' : '',
-          )}
-        >
-          <item.icon className='mr-2 h-4 w-4' />
-          {item.title}
-        </Button>
-      ))}
+      {navItems.map((item) => {
+        return (
+          <Button
+            key={item.value}
+            variant={queryParams.tab === item.value ? 'secondary' : 'ghost'}
+            onClick={() => setQueryParams({ tab: item.value })}
+            className={cn(
+              'w-full justify-start',
+              queryParams.tab === item.value ? 'bg-muted hover:bg-muted' : '',
+            )}
+          >
+            <item.icon className='mr-2 h-4 w-4' />
+            {item.title}
+          </Button>
+        );
+      })}
     </div>
   );
 }
