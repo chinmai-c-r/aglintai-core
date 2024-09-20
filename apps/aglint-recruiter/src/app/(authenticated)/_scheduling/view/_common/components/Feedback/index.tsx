@@ -311,7 +311,7 @@ const AdminFeedback = ({
   return (
     <>
       <div className='flex flex-col space-y-2 p-2'>
-        {router.pathName !== '/scheduling/view'
+        {router.pathName !== '/interviews/view'
           ? Object.keys(sessions)
               .map((key) => {
                 const session = sessions[key] || [];
@@ -426,7 +426,7 @@ const InterviewerFeedback = ({
   return (
     <>
       <div className='flex flex-col space-y-2 p-2'>
-        {router.pathName !== '/scheduling/view'
+        {router.pathName !== '/interviews/view'
           ? Object.keys(sessions)
               .map((key) => {
                 const session = sessions[key] || [];
