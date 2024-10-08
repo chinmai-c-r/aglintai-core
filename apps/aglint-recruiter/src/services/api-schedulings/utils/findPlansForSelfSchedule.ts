@@ -7,9 +7,9 @@ import type { ProgressLoggerType } from '@aglint/shared-utils/src/request-workfl
 import { filterSchedulingOptionsArray } from '@request/components/SelfSchedulingDrawer/_common/components/BodyDrawer/ScheduleFilter/utils';
 
 // import { filterSchedulingOptionsArray } from '@/components/Requests/ViewRequestDetails/SelfSchedulingDrawer/_common/components/BodyDrawer/ScheduleFilter/utils';
-import { CandidatesScheduling } from '../CandidateSchedule/CandidatesScheduling';
-import { extractPreferredInterviewers } from './textTransforms/extractPreferredInterviewers';
-import { selfScheduleLinkInstruction } from './textTransforms/selfScheduleLinkInstruction';
+import { CandidatesScheduling } from '../../CandidateSchedule/CandidatesScheduling';
+import { extractPreferredInterviewers } from '../textTransforms/extractPreferredInterviewers';
+import { selfScheduleLinkInstruction } from '../textTransforms/selfScheduleLinkInstruction';
 
 export const findPlansForSelfSchedule = async ({
   date_range,
@@ -38,7 +38,7 @@ export const findPlansForSelfSchedule = async ({
     include_conflicting_slots: {
       out_of_office: false,
       out_of_working_hrs: true,
-      show_soft_conflicts: formatted_ai_reponse.includeAllSoftConflictSlots,
+      show_soft_conflicts: true,
     },
     return_empty_slots_err: true,
   });

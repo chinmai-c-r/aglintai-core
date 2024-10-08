@@ -1,4 +1,7 @@
-import { type ActionPayloadType } from '@aglint/shared-types';
+import {
+  type ActionPayloadType,
+  type PlanCombinationRespType,
+} from '@aglint/shared-types';
 import {
   type candidate_new_schedule_schema,
   DAYJS_FORMATS,
@@ -11,8 +14,6 @@ import { type z } from 'zod';
 import { mailSender } from '@/utils/mailSender';
 import { getSupabaseServer } from '@/utils/supabase/supabaseAdmin';
 
-import { findPlansForSelfSchedule } from './findPlansForSelfSchedule';
-
 export const candidateSelfSchedule = async ({
   parsed_body,
   date_range,
@@ -20,6 +21,7 @@ export const candidateSelfSchedule = async ({
   job_payload,
   req_assignee_tz,
   organizer_id,
+  selected_slots_from_instruction,
 }: {
   parsed_body: z.infer<typeof candidate_new_schedule_schema>;
   date_range: {
@@ -30,16 +32,9 @@ export const candidateSelfSchedule = async ({
   job_payload: ActionPayloadType['agent_instruction'];
   req_assignee_tz: string;
   organizer_id: string;
+  selected_slots_from_instruction: PlanCombinationRespType[];
 }) => {
   const supabaseAdmin = getSupabaseServer();
-  const candidate_slots = await findPlansForSelfSchedule({
-    agent_instruction: job_payload.agent.instruction,
-    date_range,
-    recruiter_id: parsed_body.recruiter_id,
-    reqProgressLogger,
-    session_ids: parsed_body.session_ids,
-    time_zone: req_assignee_tz,
-  });
   const filter_json = supabaseWrap(
     await supabaseAdmin
       .from('interview_filter_json')
@@ -49,7 +44,7 @@ export const candidateSelfSchedule = async ({
           start_date: date_range.start_date_str,
           end_date: date_range.end_date_str,
         },
-        selected_options: candidate_slots,
+        selected_options: selected_slots_from_instruction,
         request_id: parsed_body.request_id,
         application_id: parsed_body.application_id,
       })
@@ -69,7 +64,7 @@ export const candidateSelfSchedule = async ({
   });
 
   const slots: Record<string, number> = {};
-  candidate_slots.forEach((plan) => {
+  selected_slots_from_instruction.forEach((plan) => {
     const starting_sesn = plan.sessions[0].start_time;
     if (!slots[starting_sesn]) {
       slots[starting_sesn] = 1;
@@ -78,8 +73,11 @@ export const candidateSelfSchedule = async ({
   const total_slots = Object.values(slots).reduce((acc, val) => acc + val, 0);
   let prog_log = '';
   const cand_avail_date = {
-    startDate: candidate_slots[0].sessions[0].start_time,
-    endDate: candidate_slots[candidate_slots.length - 1].sessions[0].start_time,
+    startDate: selected_slots_from_instruction[0].sessions[0].start_time,
+    endDate:
+      selected_slots_from_instruction[
+        selected_slots_from_instruction.length - 1
+      ].sessions[0].start_time,
   };
 
   if (cand_avail_date.startDate !== cand_avail_date.endDate) {
