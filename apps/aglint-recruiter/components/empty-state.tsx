@@ -1,80 +1,100 @@
-'use client';
-
-import { Button } from '@components/ui/button';
-import { Card, CardContent } from '@components/ui/card';
-import {
-  Briefcase,
-  Calendar,
-  CalendarClock,
-  FileBarChart,
-  FileText,
-  LayoutDashboard,
-  type LucideIcon,
-  PlusCircle,
-  Users,
-} from 'lucide-react';
+import { cn } from '@lib/utils';
+import { type LucideIcon } from 'lucide-react';
+import React from 'react';
 
 interface EmptyStateProps {
-  module:
-    | 'jobs'
-    | 'interviewPlan'
-    | 'applications'
-    | 'candidates'
-    | 'interviewReports'
-    | 'dashboard'
-    | 'interviews';
-
-  title: string;
-  description?: string; // Made optional
-  actionLabel?: string; // Made optional
-  onAction?: () => void; // Made optional
+  variant?: 'default' | 'inline';
+  icon?: LucideIcon;
+  header?: string;
+  description?: React.ReactNode;
+  primarySlot?: React.ReactNode;
+  secondarySlot?: React.ReactNode;
+  width?: 'narrow' | 'wide';
+  className?: string;
 }
-
-const moduleIcons: Record<EmptyStateProps['module'], LucideIcon> = {
-  jobs: Briefcase,
-  interviewPlan: CalendarClock,
-  applications: FileText,
-  candidates: Users,
-  interviewReports: FileBarChart,
-  dashboard: LayoutDashboard,
-  interviews: Calendar,
-};
 
 export function EmptyState({
-  module,
-  title,
+  variant = 'default',
+  icon: Icon,
+  header,
   description,
-  actionLabel,
-  onAction,
+  primarySlot,
+  secondarySlot,
+  width = 'wide',
+  className,
 }: EmptyStateProps) {
-  // eslint-disable-next-line security/detect-object-injection
-  const Icon = moduleIcons[module];
-
-  return (
-    <Card className='mx-auto w-full max-w-md border-none shadow-none'>
-      <CardContent className='flex flex-col items-center px-6 pb-8 pt-6 text-center'>
-        <div className='mb-4 flex items-center justify-center'>
+  const content = (
+    <>
+      {Icon && (
+        <div
+          className={cn(
+            'rounded-full bg-muted',
+            variant === 'inline' ? 'p-1' : 'mb-4 p-4',
+          )}
+        >
           <Icon
-            className='h-16 w-16 text-primary'
-            strokeWidth={0.5}
-            size={48}
+            className={cn(
+              'text-muted-foreground/70',
+              variant === 'inline' ? 'h-4 w-4' : 'h-8 w-8',
+            )}
+            aria-hidden='true'
           />
         </div>
-        <h3 className='mb-2 text-lg font-semibold'>{title}</h3>
-        {description && (
-          <p className='mb-6 text-muted-foreground'>{description}</p>
-        )}{' '}
-        {/* Conditionally render description */}
-        {actionLabel && onAction && (
-          <Button onClick={onAction}>
-            <PlusCircle className='mr-2 h-4 w-4' />
-            {actionLabel}
-          </Button>
-        )}{' '}
-        {/* Conditionally render button */}
-      </CardContent>
-    </Card>
+      )}
+      {header && (
+        <h3
+          className={cn(
+            'font-semibold',
+            variant === 'inline' ? 'text-sm' : 'mb-2 text-lg',
+          )}
+        >
+          {header}
+        </h3>
+      )}
+      {description && (
+        <p
+          className={cn(
+            'text-muted-foreground',
+            variant === 'inline' ? 'text-sm' : 'mb-6 max-w-md text-sm',
+          )}
+        >
+          {description}
+        </p>
+      )}
+      {(primarySlot || secondarySlot) && (
+        <div
+          className={cn(
+            variant === 'inline'
+              ? 'flex items-center space-x-3'
+              : 'flex flex-col gap-3 sm:flex-row',
+          )}
+          aria-label='Action buttons'
+        >
+          {secondarySlot}
+          {primarySlot}
+        </div>
+      )}
+    </>
+  );
+
+  if (variant === 'inline') {
+    return (
+      <div className={cn('flex items-center space-x-3 py-2', className)}>
+        {content}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={cn(
+        'flex flex-col items-center justify-center p-8 text-center',
+        width === 'narrow' ? 'max-w-md' : 'max-w-2xl',
+        'mx-auto',
+        className,
+      )}
+    >
+      {content}
+    </div>
   );
 }
-
-// Example usage
